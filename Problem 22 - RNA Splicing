@@ -1,0 +1,31 @@
+#RNA Splicing
+#rosalind22
+
+from Bio.Seq import Seq
+from Scripts.ReadFASTA import ReadFASTA
+
+Data = ReadFASTA('Data/rosalind22.txt')
+SequenceList = [Sequence for Name, Sequence in Data]
+
+dna = SequenceList[0]
+introns = SequenceList[1:]
+
+for intron in range(len(introns)):
+    intronx = introns[intron]
+    dna = dna.replace(intronx, "")
+
+def Transcribe(dna):
+    dna = Seq(dna)
+    rna = str(dna.transcribe())
+    return rna
+
+rna = Transcribe(dna)
+
+def Translate(rna):
+    rna = Seq(rna)
+    protein = str(rna.translate())
+    protein = protein.rstrip('*')
+    print(protein)
+    return protein
+
+protein = Translate(rna)

@@ -1,0 +1,21 @@
+# Overlap Graphs
+# rosalind13
+
+from Scripts.ReadFASTA import ReadFASTA
+
+Data = ReadFASTA('Data/rosalind13.txt')
+SequenceList = [Sequence for Name, Sequence in Data]
+NameList = [Name for Name, Sequence in Data]
+
+FirstThree = [seq[:3] for seq in SequenceList]
+LastThree = [seq[-3:] for seq in SequenceList]
+
+Match = []
+
+for i in range(len(SequenceList)):
+    for j in range(len(SequenceList)):
+        if i != j and LastThree[i] == FirstThree[j]:
+            Match.append((NameList[i], NameList[j]))
+
+for v, w in Match:
+    print(v, w)

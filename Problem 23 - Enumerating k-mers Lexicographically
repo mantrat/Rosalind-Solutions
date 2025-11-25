@@ -1,0 +1,14 @@
+#Enumerating k-mers Lexicographically
+#rosalind23
+
+from itertools import product
+
+with open('Data/rosalind23.txt', 'r') as File:
+    Lines = File.read().strip().split('\n')
+    SymbolList = Lines[0].split()
+    Length = int(Lines[1])
+
+Result = [''.join(StringTuple) for StringTuple in product(sorted(SymbolList), repeat=Length)]
+
+for String in Result:
+    print(String)

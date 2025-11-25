@@ -1,0 +1,28 @@
+#Introduction to Set Operations
+#rosalind51
+
+def parse_set(line):
+    return set(map(int, line.strip()[1:-1].split(', ')))
+
+with open("Data/rosalind51.txt") as f:
+    lines = f.readlines()
+    n = int(lines[0].strip())          
+    A = parse_set(lines[1])           
+    B = parse_set(lines[2])          
+
+U = set(range(1, n + 1))
+
+union = A | B
+intersection = A & B
+A_minus_B = A - B
+B_minus_A = B - A
+A_complement = U - A
+B_complement = U - B
+
+with open("output.txt", "w") as f:
+    f.write(f"{union}\n")
+    f.write(f"{intersection}\n")
+    f.write(f"{A_minus_B}\n")
+    f.write(f"{B_minus_A}\n")
+    f.write(f"{A_complement}\n")
+    f.write(f"{B_complement}\n")

@@ -1,0 +1,7 @@
+#Counting Phylogenetic Ancestors 
+#rosalind35
+
+with open('Data/rosalind35.txt', 'r') as file:
+    n = int(file.readline().strip())
+
+print(n-2)

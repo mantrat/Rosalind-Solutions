@@ -1,0 +1,26 @@
+#Introduction to Random Strings
+#rosalind28
+
+from collections import Counter
+from math import log10
+
+with open('Data/rosalind28.txt', 'r') as file:
+    lines = file.readlines()
+
+s = lines[0].strip()
+a = list(map(float, lines[1].strip().split()))
+freq = Counter(s)
+
+Bk = []
+for gc in a:
+    Probability = {
+        'A': (1 - gc) / 2,
+        'T': (1 - gc) / 2,
+        'G': gc / 2,
+        'C': gc / 2
+    }
+    LogProbability = sum(freq[base] * log10(Probability[base]) for base in "ATGC")
+    Bk.append(LogProbability)
+
+for Value in Bk:
+    print(round(Value, 3))

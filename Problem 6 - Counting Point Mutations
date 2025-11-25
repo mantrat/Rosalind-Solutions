@@ -1,0 +1,18 @@
+#Counting Point Mutations
+#rosalind6
+
+from operator import ne
+
+def HammingDistanceCalculator(Sequence1, Sequence2):
+    if len(Sequence1) != len(Sequence2):
+        raise ValueError('The sequences entered are not of the same length.')
+    return sum(map(ne, Sequence1, Sequence2))
+
+def call():
+    with open('Data/rosalind6.txt') as file:
+        Sequence1, Sequence2 = [line.strip() for line in file]
+    HammingDistance = str(HammingDistanceCalculator(Sequence1, Sequence2))
+    print(HammingDistance)
+
+if __name__ == '__main__' :
+    call()

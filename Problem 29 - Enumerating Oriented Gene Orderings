@@ -1,0 +1,24 @@
+#Enumerating Oriented Gene Orderings
+#rosalind29
+
+import math 
+import itertools
+
+with open('Data/rosalind29.txt', 'r') as file:
+    lines = file.readlines()
+n = int(lines[0].strip())
+
+TotalNumber = math.factorial(n) * 2**n
+print(TotalNumber)
+
+Permutations = list(itertools.permutations(range(1, n + 1)))
+
+Signs = list(itertools.product([1, -1], repeat=n))
+SignedPermutations = []
+for perm in Permutations:
+    for SignedPattern in Signs:
+        SignedPermutation = [a * b for a, b in zip(perm, SignedPattern)]
+        SignedPermutations.append(SignedPermutation)
+
+for p in SignedPermutations:
+    print(' '.join(map(str, p)))

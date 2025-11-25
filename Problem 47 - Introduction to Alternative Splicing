@@ -1,0 +1,19 @@
+#Introduction to Alternative Splicing
+#rosalind47
+
+from itertools import combinations
+
+import math
+
+MOD = 1_000_000
+
+with open("Data/rosalind47.txt") as f:
+    n, m = map(int, f.read().split())
+
+total = 2**n
+
+for k in range(m):
+    total -= math.comb(n, k)
+    total %= MOD
+
+print(total)

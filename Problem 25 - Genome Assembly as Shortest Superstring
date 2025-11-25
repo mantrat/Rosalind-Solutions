@@ -1,0 +1,73 @@
+#Genome Assembly as Shortest Superstring
+#rosalind25
+
+def ReadFASTA(FileName):
+    Sequences = {}
+    with open(FileName, 'r') as File:
+        Content = File.read().strip().split('>')
+        for Entry in Content:
+            if not Entry:
+                continue
+            Lines = Entry.strip().split('\n')
+            SequenceID = Lines[0]
+            Sequence = ''.join(Lines[1:])
+            Sequences[SequenceID] = Sequence
+    return Sequences
+
+def GetMaxOverlap(SequenceOne, SequenceTwo):
+    MaxOverlap = 0
+    MinLength = int(min(len(SequenceOne), len(SequenceTwo)) / 2) + 1
+    for i in range(MinLength, min(len(SequenceOne), len(SequenceTwo)) + 1):
+        if SequenceOne[-i:] == SequenceTwo[:i]:
+            MaxOverlap = i
+    return MaxOverlap
+
+def BuildOverlapGraph(Sequences):
+    Overlaps = []
+    IDs = list(Sequences.keys())
+    for IDOne in IDs:
+        BestMatch = None
+        BestOLen = 0
+        for IDTwo in IDs:
+            if IDOne == IDTwo:
+                continue
+            OLap = GetMaxOverlap(Sequences[IDOne], Sequences[IDTwo])
+            if OLap > BestOLen:
+                BestOLen = OLap
+                BestMatch = IDTwo
+        if BestMatch:
+            Overlaps.append((IDOne, BestMatch, BestOLen))
+    return Overlaps
+
+def FindStartNode(Overlaps, AllIDs):
+    RightIDs = {ToID for _, ToID, _ in Overlaps}
+    LeftIDs = set(AllIDs)
+    StartCandidates = LeftIDs - RightIDs
+    if len(StartCandidates) != 1:
+        raise Exception("Start node not uniquely identified.")
+    return list(StartCandidates)[0]
+
+def AssembleSuperstring(Sequences, Overlaps):
+    OverlapMap = {FromID: (ToID, OLen) for FromID, ToID, OLen in Overlaps}
+    CurrentID = FindStartNode(Overlaps, Sequences.keys())
+    Superstring = Sequences[CurrentID]
+
+    while CurrentID in OverlapMap:
+        NextID, OLen = OverlapMap[CurrentID]
+        Superstring += Sequences[NextID][OLen:]
+        CurrentID = NextID
+
+    return Superstring
+
+# ==== MAIN RUN ====
+if __name__ == "__main__":
+    FastaFile = "Data/rosalind25.txt"  # or "Data/rosalind_long (2).txt"
+
+    Sequences = ReadFASTA(FastaFile)
+    Overlaps = BuildOverlapGraph(Sequences)
+    Result = AssembleSuperstring(Sequences, Overlaps)
+
+    print(Result)
+
+    with open("shortest_superstring_output.txt", "w") as OutputFile:
+        OutputFile.write(Result)

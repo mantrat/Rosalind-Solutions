@@ -1,0 +1,20 @@
+#Finding a Shared Motif
+#rosalind38
+
+from Scripts.ReadFASTA import ReadFASTA
+
+Data = ReadFASTA('Data/rosalind38.txt')
+s, t = Data[0][1], Data[1][1]
+
+def lcs(s, t):
+    m, n = len(s), len(t)
+    dp = [[""] * (n + 1) for _ in range(m + 1)]
+    for i in range(m):
+        for j in range(n):
+            if s[i] == t[j]:
+                dp[i + 1][j + 1] = dp[i][j] + s[i]
+            else:
+                dp[i + 1][j + 1] = max(dp[i][j + 1], dp[i + 1][j], key=len)
+    return dp[m][n]
+
+print(lcs(s, t))

@@ -1,0 +1,68 @@
+#Longest Increasing Subsequence
+#rosalind24
+
+from bisect import bisect_left
+
+with open('Data/rosalind24.txt', 'r') as InputFile:
+    InputPermutation = list(map(int, InputFile.read().strip().split('\n')[1].split()))
+
+def longest_increasing_subsequence(Sequence):
+    SmallestTails = []
+    ParentPointer = [-1] * len(Sequence)
+    TailIndices = []
+    
+    for CurrentIndex, CurrentValue in enumerate(Sequence):
+        InsertPosition = bisect_left(SmallestTails, CurrentValue)
+        
+        if InsertPosition == len(SmallestTails):
+            SmallestTails.append(CurrentValue)
+            TailIndices.append(CurrentIndex)
+        else:
+            SmallestTails[InsertPosition] = CurrentValue
+            TailIndices[InsertPosition] = CurrentIndex
+        
+        if InsertPosition > 0:
+            ParentPointer[CurrentIndex] = TailIndices[InsertPosition - 1]
+    
+    ResultSequence = []
+    CurrentPosition = TailIndices[-1] if TailIndices else -1
+    
+    while CurrentPosition != -1:
+        ResultSequence.append(Sequence[CurrentPosition])
+        CurrentPosition = ParentPointer[CurrentPosition]
+    
+    return ResultSequence[::-1]
+
+def longest_decreasing_subsequence(Sequence):
+    SmallestTails = []
+    ParentPointer = [-1] * len(Sequence)
+    TailIndices = []
+    
+    for CurrentIndex, CurrentValue in enumerate(Sequence):
+        NegatedValue = -CurrentValue
+        InsertPosition = bisect_left(SmallestTails, NegatedValue)
+        
+        if InsertPosition == len(SmallestTails):
+            SmallestTails.append(NegatedValue)
+            TailIndices.append(CurrentIndex)
+        else:
+            SmallestTails[InsertPosition] = NegatedValue
+            TailIndices[InsertPosition] = CurrentIndex
+        
+        if InsertPosition > 0:
+            ParentPointer[CurrentIndex] = TailIndices[InsertPosition - 1]
+    
+    ResultSequence = []
+    CurrentPosition = TailIndices[-1] if TailIndices else -1
+    
+    while CurrentPosition != -1:
+        ResultSequence.append(Sequence[CurrentPosition])
+        CurrentPosition = ParentPointer[CurrentPosition]
+    
+    return ResultSequence[::-1]
+
+LongestIncreasingSubseq = longest_increasing_subsequence(InputPermutation)
+LongestDecreasingSubseq = longest_decreasing_subsequence(InputPermutation)
+
+print(' '.join(map(str, LongestIncreasingSubseq)))
+print(' '.join(map(str, LongestDecreasingSubseq)))

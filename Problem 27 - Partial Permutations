@@ -1,0 +1,12 @@
+#Partial Permutations
+#rosalind27
+
+import math
+
+with open('Data/rosalind27.txt', 'r') as file:
+    Data = file.readline().strip()
+    n,r = map(int, Data.split())
+
+PartialPermutation = math.perm(n,r)
+Result = PartialPermutation % 1000000
+print(Result)

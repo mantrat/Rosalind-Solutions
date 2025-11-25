@@ -1,0 +1,19 @@
+#Calculating Protein Mass
+#rosalind20
+
+from Scripts.WeightTable import Weights
+
+with open('Data/rosalind20.txt', 'r') as file:
+    String = file.read().strip()
+
+StringBroken = [Symbol for Symbol in String]
+
+AllWeights = []
+
+for Symbol in range(len(StringBroken)):
+    Letter = StringBroken[Symbol]
+    WeightSymbol = Weights.get(Letter)
+    AllWeights.append(WeightSymbol)
+
+
+print(sum(AllWeights))

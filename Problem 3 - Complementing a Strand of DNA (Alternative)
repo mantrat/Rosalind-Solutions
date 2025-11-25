@@ -1,0 +1,19 @@
+#Complementing a Strand of DNA (alternative)
+#rosalind3
+
+def complementing(s):
+    Complement = ''
+    Reverse = ''
+    Dictionary = {'A':'T','T':'A','C':'G','G':'C'}
+    for x in s:
+        if x in 'ATGC':
+            Complement += Dictionary[x]
+    for i in range(len(Complement)-1,-1,-1):
+        Reverse += Complement[i]
+    return Reverse
+#We need to return the reverse therefore [::-1]
+
+with open('Data/rosalind3.txt', 'r') as file:
+    DNA = file.read()
+
+print(complementing(DNA))

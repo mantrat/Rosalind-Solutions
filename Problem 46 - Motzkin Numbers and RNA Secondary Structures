@@ -1,0 +1,29 @@
+#Motzkin Numbers and RNA Secondary Structures
+#rosalind46
+
+from Scripts.ReadFASTA import ReadFASTA
+import sys
+from functools import lru_cache
+
+sys.setrecursionlimit(10000)
+
+data = ReadFASTA('Data/rosalind46.txt')
+s = ''.join([seq for name, seq in data])
+
+mod = 10**6
+
+pairs = {'A':'U', 'U':'A', 'C':'G', 'G':'C'}
+
+@lru_cache(maxsize=None)
+
+def motzkin(l, r):
+    if l >= r:
+        return 1
+    total = motzkin(l+1, r)
+    for k in range(l+1, r+1):
+        if pairs.get(s[l]) == s[k]:
+            total += motzkin(l+1, k-1) * motzkin(k+1, r)
+            total %= mod
+    return total
+
+print(motzkin(0, len(s)-1) % mod)

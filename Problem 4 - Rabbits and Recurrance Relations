@@ -1,0 +1,16 @@
+#Rabbits and Recurrance Relations
+#rosalind4
+
+def Fibonacci(n,k):
+    if n<0:
+        return 0
+    elif n==1 or n==2:
+        return 1
+    elif n>2:
+        return Fibonacci(n-1,k)+ k*Fibonacci(n-2,k)
+    
+with open('Data/rosalind4.txt') as file:
+    n,k = map(int, file.read().split())
+
+rabbits = str(Fibonacci(n,k))
+print(rabbits)

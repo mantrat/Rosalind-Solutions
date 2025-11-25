@@ -1,0 +1,52 @@
+# Reversal Distance
+# Rosalind42
+
+from itertools import islice
+from collections import deque
+import sys
+
+def ParsePermutations(FileName):
+    Permutations = []
+    with open(FileName) as File:
+        Lines = [Line.strip() for Line in File if Line.strip()]
+        for Index in range(0, len(Lines), 2):
+            P = tuple(map(int, Lines[Index].split()))
+            Q = tuple(map(int, Lines[Index + 1].split()))
+            Permutations.append((P, Q))
+    return Permutations
+
+def ReversalDistance(Start, Goal):
+    if Start == Goal:
+        return 0
+    N = len(Start)
+    from collections import deque
+
+    front = {Start: 0}
+    back = {Goal: 0}
+    front_queue = deque([Start])
+    back_queue = deque([Goal])
+
+    while front_queue and back_queue:
+        # Expand from the smaller frontier
+        if len(front_queue) <= len(back_queue):
+            curr_queue, curr_dict, other_dict = front_queue, front, back
+        else:
+            curr_queue, curr_dict, other_dict = back_queue, back, front
+
+        for _ in range(len(curr_queue)):
+            curr = curr_queue.popleft()
+            curr_dist = curr_dict[curr]
+            for i in range(N):
+                for j in range(i + 2, N + 1):
+                    new_perm = curr[:i] + curr[i:j][::-1] + curr[j:]
+                    if new_perm in other_dict:
+                        return curr_dist + 1 + other_dict[new_perm]
+                    if new_perm not in curr_dict:
+                        curr_dict[new_perm] = curr_dist + 1
+                        curr_queue.append(new_perm)
+    return -1 
+
+Pairs = ParsePermutations('Data/rosalind42.txt')
+
+for P, Q in Pairs:
+    print(ReversalDistance(P, Q))

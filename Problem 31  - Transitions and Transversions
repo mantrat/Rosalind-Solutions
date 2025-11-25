@@ -1,0 +1,30 @@
+#Transitions and Transversions
+#rosalind31
+
+from Scripts.ReadFASTA import ReadFASTA
+
+Data = ReadFASTA('Data/rosalind31.txt')
+SequenceList = [Sequence for Name, Sequence in Data]
+s1 = SequenceList[0]
+s2 = SequenceList[1]
+
+def FindR(Transitions, Transversions):
+    R = Transitions/Transversions
+    print(R)
+
+Transitions = 0
+Transversions = 0
+
+Pairs = {('A', 'G'), ('G', 'A'), ('C', 'T'), ('T', 'C')}
+
+Indices = []
+
+for i in range(len(s1)):
+    if s1[i] == s2[i]:
+        continue
+    elif (s1[i], s2[i]) in Pairs:
+        Transitions += 1
+    else:
+        Transversions += 1
+
+FindR(Transitions, Transversions)

@@ -1,0 +1,14 @@
+#Calculating Expected Offspring
+#rosalind14
+
+with open('Data/rosalind14.txt', 'r') as file:
+    Data = file.readline().strip()
+    List = Data.split()
+
+Probabilities = [1, 1, 1, .75, .5, 0]
+
+OffspringTotal = []
+for i in range(len(List)):
+    OffspringTotal.append((2*int(List[i])*Probabilities[i]))
+
+print(sum(OffspringTotal))

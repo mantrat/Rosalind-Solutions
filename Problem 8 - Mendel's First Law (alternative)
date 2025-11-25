@@ -1,0 +1,19 @@
+#Mendel's First Law
+#rosalind8
+
+from scipy.special import comb
+
+def MendelsFirstLaw(hom, het, rec):
+    Total = 4*comb(hom+het+rec, 2)
+    TotalX = 4*comb(rec, 2) + 2*rec*het + comb(het,2)
+    return 1 - TotalX/Total
+
+def main():
+    with open('data/rosalind8.txt') as file:
+        k, m, n = map(int, file.read().strip().split())
+    Probability = str(MendelsFirstLaw(k,m,n))
+    print (Probability)
+    return
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,45 @@
+#Error Correction in Reads
+#rosalind34
+
+from Scripts.ReadFASTA import ReadFASTA
+from Bio.Seq import Seq
+
+Data = ReadFASTA('Data/rosalind34.txt')
+s = [Sequence for Name, Sequence in Data]
+
+countrl = []
+countrevrl = []
+for r in s:
+    countr = s.count(r)
+    countrl.append(countr)
+for r in s:
+    revr = str(Seq(r).reverse_complement())
+    countrevr = s.count(revr)
+    countrevrl.append(countrevr)
+
+tr = []
+er = []
+
+for i in range(len(s)):
+    if countrl[i] + countrevrl[i] >= 2:
+        Trusted = True
+        tr.append(s[i])
+    else: 
+        er.append(s[i])
+
+def hamdis(a, b):
+    return sum(x != y for x, y in zip(a, b))
+
+cor = []
+
+for e in er:
+    for t in tr:
+        if hamdis(e,t) == 1:
+            cor.append(f"{e}->{t}")
+            break
+        elif hamdis(e, str(Seq(t).reverse_complement())) == 1:
+            cor.append(f"{e}->{str(Seq(t).reverse_complement())}")
+            break
+
+for c in cor:
+    print(c)

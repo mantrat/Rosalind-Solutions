@@ -1,0 +1,30 @@
+#Completing a Tree
+#rosalind32
+
+with open('Data/rosalind32.txt', 'r') as File:
+    Lines = File.readlines()
+
+NumNodes = int(Lines[0])
+EdgeList = [list(map(int, Line.strip().split())) for Line in Lines[1:]] 
+
+def DepthFirstSearch(Node, Visited, AdjList):
+    Visited.add(Node)
+    for Neighbor in AdjList[Node]:
+        if Neighbor not in Visited:
+            DepthFirstSearch(Neighbor, Visited, AdjList)
+
+AdjList = {I: [] for I in range(1, NumNodes + 1)}
+for U, V in EdgeList:
+    AdjList[U].append(V)
+    AdjList[V].append(U)
+
+Visited = set()
+ComponentCount = 0
+
+for Node in range(1, NumNodes + 1):
+    if Node not in Visited:
+        DepthFirstSearch(Node, Visited, AdjList)
+        ComponentCount += 1
+
+EdgesToAdd = ComponentCount - 1
+print(EdgesToAdd)

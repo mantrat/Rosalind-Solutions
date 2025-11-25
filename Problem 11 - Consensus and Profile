@@ -1,0 +1,35 @@
+#Consensus and Profile
+#rosalind11
+
+from Scripts.ReadFASTA import ReadFASTA
+
+Data = ReadFASTA('Data/rosalind11.txt')
+SequenceList = [Sequence for Label, Sequence in Data]
+Length = len(SequenceList[0])
+    
+ProfileMatrix = {
+    'A' : [0]*Length,
+    'T' : [0]*Length,
+    'G' : [0]*Length,
+    'C' : [0]*Length
+}
+
+for Sequence in SequenceList:
+    for Index,Base in enumerate(Sequence):
+        ProfileMatrix[Base][Index] += 1
+
+ConsensusString = ''
+
+for i in range(Length):
+    Maximum = 0
+    MaximumBase = ''
+    for Base in 'ATGC':
+        if Maximum < ProfileMatrix[Base][i]:
+            Maximum = ProfileMatrix[Base][i]
+            MaximumBase = Base
+    ConsensusString += MaximumBase
+
+print(ConsensusString)
+for base in 'ACGT':
+    print(f"{base}: {' '.join(str(num) for num in ProfileMatrix[base])}")
+

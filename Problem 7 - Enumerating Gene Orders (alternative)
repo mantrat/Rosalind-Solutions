@@ -1,0 +1,16 @@
+#Enumerating Gene Orders (alternative)
+#rosalind7
+
+from itertools import permutations
+
+with open('Data/rosalind7.txt') as file:
+    Number = int(file.read().strip())
+
+Numbers = list(range(1, Number+1))
+
+PermutationsList = list(permutations(Numbers))
+
+print(len(PermutationsList))
+
+for Permutation in PermutationsList:
+    print(' '.join(map(str,Permutation)))

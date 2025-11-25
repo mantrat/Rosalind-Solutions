@@ -1,0 +1,29 @@
+#Expected Number of Restriction Sites
+#rosalind48
+
+with open("Data/rosalind48.txt") as f:
+    n, s, *A = f.read().split()
+n = int(n)
+
+def ExpectedOccurrences(n, s, A):
+    m = len(s)
+    results = []
+    for gc in A:
+        gc = float(gc)
+        prob = 1.0
+        for base in s:
+            if base in "GC":
+                prob *= gc / 2
+            else:
+                prob *= (1 - gc) / 2
+        positions = n - m + 1
+        results.append(positions * prob)
+    return results
+
+with open("Data/rosalind48.txt") as f:
+    n = int(f.readline().strip())
+    s = f.readline().strip()
+    A = list(map(float, f.readline().split()))
+
+B = ExpectedOccurrences(n, s, A)
+print(" ".join(map(lambda x: f"{x:.3f}", B)))

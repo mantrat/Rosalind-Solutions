@@ -1,0 +1,120 @@
+#Distance in Trees
+#rosalind49
+
+from collections import deque
+
+def ParseNewick(newickStr):
+    newickStr = newickStr.strip().rstrip(';')
+    graph = {}
+    nodeCounter = 0
+    
+    def GetNextNodeId():
+        nonlocal nodeCounter
+        nodeCounter += 1
+        return f"internal_{nodeCounter}"
+    
+    def AddEdge(node1, node2):
+        if node1 not in graph:
+            graph[node1] = []
+        if node2 not in graph:
+            graph[node2] = []
+        graph[node1].append(node2)
+        graph[node2].append(node1)
+    
+    def ParseSubtree(s, startIdx=0):
+        if startIdx >= len(s):
+            return None, startIdx
+        
+        if s[startIdx] != '(':
+            endIdx = startIdx
+            while endIdx < len(s) and s[endIdx] not in '(),;':
+                endIdx += 1
+            
+            nodeName = s[startIdx:endIdx].strip()
+            if not nodeName:
+                nodeName = GetNextNodeId()
+            
+            if nodeName not in graph:
+                graph[nodeName] = []
+            
+            return nodeName, endIdx
+        
+        idx = startIdx + 1
+        children = []
+        
+        while idx < len(s) and s[idx] != ')':
+            if s[idx] == ',' or s[idx] == ' ':
+                idx += 1
+                continue
+                
+            child, newIdx = ParseSubtree(s, idx)
+            if child:
+                children.append(child)
+            idx = newIdx
+        
+        idx += 1
+        
+        labelStart = idx
+        while idx < len(s) and s[idx] not in '(),;':
+            idx += 1
+        
+        nodeLabel = s[labelStart:idx].strip()
+        if not nodeLabel:
+            nodeLabel = GetNextNodeId()
+        
+        if nodeLabel not in graph:
+            graph[nodeLabel] = []
+        
+        for child in children:
+            AddEdge(nodeLabel, child)
+        
+        return nodeLabel, idx
+    
+    ParseSubtree(newickStr)
+    return graph
+
+def BfsDistance(graph, start, end):
+    if start == end:
+        return 0
+    
+    queue = deque([(start, 0)])
+    visited = {start}
+    
+    while queue:
+        node, dist = queue.popleft()
+        
+        for neighbor in graph.get(node, []):
+            if neighbor == end:
+                return dist + 1
+            
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append((neighbor, dist + 1))
+    
+    return -1
+
+def SolveNewickDistances(inputText):
+    lines = [line.strip() for line in inputText.strip().split('\n') if line.strip()]
+    results = []
+    i = 0
+    
+    while i < len(lines):
+        newickLine = lines[i]
+        i += 1
+        
+        if i < len(lines):
+            nodePair = lines[i].strip().split()
+            node1, node2 = nodePair[0], nodePair[1]
+            i += 1
+            
+            graph = ParseNewick(newickLine)
+            distance = BfsDistance(graph, node1, node2)
+            results.append(distance)
+    
+    return results
+
+import sys
+with open('Data/rosalind49.txt') as f:
+    inputText = f.read()
+result = SolveNewickDistances(inputText)
+print(' '.join(map(str, result)))

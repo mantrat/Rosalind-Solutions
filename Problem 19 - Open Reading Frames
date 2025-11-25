@@ -1,0 +1,81 @@
+#Open Reading Frames
+#rosalind19
+
+from Bio.Seq import Seq
+from Scripts.ReadFASTA import ReadFASTA
+from Scripts.CodonTable import StartStop
+
+Data = ReadFASTA('Data/rosalind19.txt')
+NormalSequence = Data[0][1]
+ReverseSequence = str(Seq(NormalSequence).reverse_complement())
+
+def BreakIntoCodons(Sequence):
+    Codons = [Sequence[i:i+3] for i in range(0, len(Sequence), 3) if len(Sequence[i:i+3]) == 3]
+    return Codons
+
+def CreateAllFrames(NormalSequence, ReverseSequence):
+    AllFrames = []
+
+    for i in range(3):
+        ShiftedSequence = NormalSequence[i:]  
+        Codons = BreakIntoCodons(ShiftedSequence)
+        AllFrames.append(Codons)
+
+    for i in range(3):
+        ShiftedSequence = ReverseSequence[i:]
+        Codons = BreakIntoCodons(ShiftedSequence)
+        AllFrames.append(Codons)
+    
+    return AllFrames
+
+AllFrames = CreateAllFrames(NormalSequence, ReverseSequence)
+OpenReadingFrames = {}
+StopCodons = ['TAA', 'TAG', 'TGA']
+
+for IndexF, Frame in enumerate(AllFrames):
+    OpenReadingFrames[IndexF] = []
+    for IndexC, Codon in enumerate(Frame):
+        if Codon == 'ATG':
+            orf = [Codon]
+            for IndexN in range(IndexC + 1, len(Frame)):
+                CodonN = Frame[IndexN]
+                orf.append(CodonN)
+                if CodonN in StopCodons:
+                    OpenReadingFrames[IndexF].append(''.join(orf))
+                    break
+
+def Transcribe(OpenReadingFrames):
+    RNAs = []
+    for frame_orfs in OpenReadingFrames.values():
+        for orf in frame_orfs:
+            DNASequence = Seq(orf)
+            RNASequence = str(DNASequence.transcribe())
+            RNAs.append(RNASequence)
+    return RNAs
+
+RNAs = Transcribe(OpenReadingFrames)
+
+def Translate(OpenReadingFrames):
+
+    Proteins = []
+    for FrameORFs in OpenReadingFrames.values():
+        for orf in FrameORFs:
+            DNASequence = Seq(orf)
+            ProteinSequence = str(DNASequence.translate())
+            Proteins.append(ProteinSequence)
+    return Proteins
+
+Proteins = Translate(OpenReadingFrames)
+
+def Clean(Proteins):
+    CleanedProteins = []
+    for protein in Proteins:
+        CleanedProtein = protein.rstrip('*')
+        if CleanedProtein not in CleanedProteins:
+            CleanedProteins.append(CleanedProtein)
+    return CleanedProteins
+
+FinalList = Clean(Proteins)
+
+for Protein in FinalList:
+    print(Protein)

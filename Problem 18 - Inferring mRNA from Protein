@@ -1,0 +1,38 @@
+#Inferring mRNA from Protein
+#rosalind18
+
+from Bio.Seq import Seq
+from Scripts.CodonFrequencyDictionary import CodonFrequency
+
+def FetchFrequencies(ProteinSequence):
+    Combinations =  []
+    for i in range(len(ProteinSequence)):
+        AminoAcid = ProteinSequence[i]
+        Frequency = CodonFrequency.get(AminoAcid)
+        Combinations.append(Frequency)
+    Combinations.append(3) #Accounting for stop codons
+    return Combinations
+
+def CalculateCombinations(Combinations):
+    TotalCombinations = 1
+    for i in range(len(Combinations)):
+        TotalCombinations = Combinations[i]*TotalCombinations
+    
+    return TotalCombinations
+
+def ModuloCalculator(TotalCombinations):
+    Modulo = TotalCombinations%1000000
+    print(Modulo)
+
+
+def main():
+    with open('Data/rosalind18.txt', 'r') as file:
+        Protein = file.read().strip()
+        ProteinSequence = list(Protein)
+
+    Combinations = FetchFrequencies(ProteinSequence)
+    TotalCombinations = CalculateCombinations(Combinations)
+    ModuloCalculator(TotalCombinations)
+
+if __name__ == "__main__":
+    main()

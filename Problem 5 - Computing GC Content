@@ -1,0 +1,16 @@
+#Computing GC Content
+#rosalind 5
+
+from Scripts.ReadFASTA import ReadFASTA
+
+def MaxGCContent(SequenceList):
+    GCContent = lambda Sequence : sum([100.0 for Base in Sequence if Base in ('G','C')])/len(Sequence)
+    GCList = [[SequenceName, GCContent(Sequence)] for SequenceName, Sequence in SequenceList]
+    return max(GCList, key=lambda x : x[1])
+
+def inout():
+    SequenceList = ReadFASTA('Data/rosalind5.txt')
+    HighestGC = map(str, MaxGCContent(SequenceList))
+    print ('\n'.join(HighestGC))
+
+inout()

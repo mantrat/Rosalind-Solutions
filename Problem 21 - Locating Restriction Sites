@@ -1,0 +1,20 @@
+#Locating Restriction Sites
+#rosalind21
+
+from Scripts.ReadFASTA import ReadFASTA
+from Bio.Seq import Seq
+
+Data = ReadFASTA('Data/rosalind21.txt')
+NormalSequence = Data[0][1]
+
+MinimumLength = 4
+MaximumLength = 12
+
+for Length in range(MinimumLength, MaximumLength + 1):
+    for Position in range(len(NormalSequence) - Length + 1):
+        Substring = NormalSequence[Position: Position + Length]
+        ReverseSequence = str(Seq(Substring).reverse_complement())
+        if Substring == ReverseSequence:
+            print(Position + 1, Length)
+
+

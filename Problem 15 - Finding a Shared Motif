@@ -1,0 +1,19 @@
+#Finding a Shared Motif
+#rosalind15 
+
+from Scripts.ReadFASTA import ReadFASTA
+
+Data = ReadFASTA('Data/rosalind15.txt')
+SequenceList = [Sequence for Name, Sequence in Data]
+
+ShortestSequence = min(SequenceList, key=len)
+
+def Common(Substring):
+    return all(Substring in Sequence for Sequence in SequenceList)
+
+for Length in range(len(ShortestSequence), 0, -1):
+    for Start in range(len(ShortestSequence) - Length + 1):
+        Candidate = ShortestSequence[Start:Start+Length]
+        if Common(Candidate):
+            print(Candidate)
+            exit()

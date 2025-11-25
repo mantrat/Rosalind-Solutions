@@ -1,0 +1,21 @@
+#Independant Alleles
+#rosalind16
+
+import math
+
+with open('data/rosalind16.txt') as file:
+    k, N = map(int, file.read().strip().split())
+
+def BinomialProbability(n, k, PAaBb):
+    return math.comb(n, k) * (PAaBb ** k) * ((1-PAaBb) ** (n-k))
+
+def IndependentAlleles(k, N):
+    n = 2**k
+    PAaBb = 0.25
+    TotalProbability = 0
+
+    for i in range(N, n+1):
+        TotalProbability += BinomialProbability(n, i, PAaBb)
+    return TotalProbability
+
+print(f"{IndependentAlleles(k, N):.3f}")

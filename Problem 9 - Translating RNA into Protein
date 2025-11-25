@@ -1,0 +1,10 @@
+#Translating RNA into Protein
+#rosalind9
+
+from Bio.Seq import Seq
+
+with open('Data/rosalind9.txt', 'r') as file:
+    RNA = file.read()
+
+Protein = Seq(RNA).translate(to_stop=True) 
+print(Protein)

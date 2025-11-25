@@ -1,0 +1,21 @@
+#Complementing a Strand of DNA
+#rosalind3
+
+def complementing(s):
+    Complement = ''
+    for x in s:
+        if x == "T":
+            Complement += "A"
+        elif x == "A":
+           Complement += "T"
+        elif x == "C":
+           Complement += "G"
+        elif x == "G":
+           Complement += "C"
+    return Complement[::-1]
+#We need to return the reverse therefore [::-1]
+
+with open('Data/rosalind3.txt', 'r') as file:
+    DNA = file.read()
+
+print(complementing(DNA))

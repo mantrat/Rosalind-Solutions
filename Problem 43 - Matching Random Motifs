@@ -1,0 +1,16 @@
+#Matching Random Motifs
+#rosalind43
+
+with open('Data/rosalind43.txt', 'r') as file:
+    Data = (file.readline().strip().split())
+    N = int(Data[0])
+    x = float(Data[1])
+    s = Data[2].strip()
+
+def matchprob(N, x, s):
+    L = len(s)
+    k = sum(1 for c in s if c in "GC")
+    p = (x/2)**k * ((1-x)/2)**(L-k)
+    return 1 - (1 - p)**N
+
+print(f"{matchprob(N, x, s):.3f}")

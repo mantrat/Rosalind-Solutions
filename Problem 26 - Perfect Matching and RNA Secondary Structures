@@ -1,0 +1,25 @@
+#Perfect matching and RNA Secondary Structures
+#rosalind26
+
+from Scripts.ReadFASTA import ReadFASTA
+from math import factorial
+
+def CountPerfectMatchings(Rna: str) -> int:
+    CountA = Rna.count('A')
+    CountU = Rna.count('U')
+    CountC = Rna.count('C')
+    CountG = Rna.count('G')
+
+    if CountA != CountU or CountC != CountG:
+        return 0 
+
+    return factorial(CountA) * factorial(CountC)
+
+
+if __name__ == '__main__':
+    RnaSequence = ReadFASTA('Data/rosalind26.txt')
+    Holder = [Sequence for Name,Sequence in RnaSequence]
+    RnaSequence = Holder[0]
+    Result = CountPerfectMatchings(RnaSequence)
+    print(Result) 
+

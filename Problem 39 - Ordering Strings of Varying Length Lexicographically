@@ -1,0 +1,24 @@
+#Ordering Strings of Varying Length Lexicographically
+#rosalind39
+
+from itertools import product
+import sys
+
+with open('Data/rosalind39.txt', 'r') as File:
+    Lines = File.read().strip().split('\n')
+    SymbolList = Lines[0].split()
+    Length = int(Lines[1])
+
+sys.stdout = open('output.txt', 'w')
+
+AllStrings = []
+for i in range(1, Length + 1):
+    AllStrings.extend([''.join(StringTuple) for StringTuple in product(SymbolList, repeat=i)])
+
+def custom_key(s):
+    return [SymbolList.index(c) for c in s]
+
+for String in sorted(AllStrings, key=custom_key):
+    print(String)
+
+sys.stdout.close()

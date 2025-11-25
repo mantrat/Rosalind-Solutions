@@ -1,0 +1,23 @@
+#Translating RNA into Protein (alternative)
+#rosalind9
+# Codon to amino acid translation table
+
+from Scripts.CodonTable import CodonTable
+
+with open('Data/rosalind9.txt', 'r') as file:
+    RNA = file.read().strip()
+
+def RNATranslator(RNA):
+    Protein = ""
+    for i in range(0, len(RNA)-2, 3):
+        Codon = RNA[i:i+3]
+        AminoAcid = CodonTable.get(Codon)
+        if AminoAcid == 'Stop':
+            break
+        if AminoAcid:
+            Protein += AminoAcid
+    print(Protein)
+    return Protein 
+
+if __name__ == '__main__':
+    RNATranslator(RNA)

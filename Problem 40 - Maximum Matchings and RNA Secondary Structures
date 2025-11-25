@@ -1,0 +1,21 @@
+#Maximum Matchings and RNA Secondary Structures
+#rosalind40
+
+from Scripts.ReadFASTA import ReadFASTA
+from math import factorial, comb   
+
+Data = ReadFASTA('Data/rosalind40.txt')
+s = ''.join([Sequence for Name, Sequence in Data])
+
+def max_matchings_count(s: str) -> int:
+    a = s.count('A')
+    u = s.count('U')
+    c = s.count('C')
+    g = s.count('G')
+
+    def P(m, n):
+        return factorial(m) // factorial(m - n)
+
+    return P(max(a, u), min(a, u)) * P(max(c, g), min(c, g))
+
+print(max_matchings_count(s))

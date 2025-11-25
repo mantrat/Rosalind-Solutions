@@ -1,0 +1,55 @@
+#Finding a Protein Motif
+#rosalind17
+
+import os
+import urllib.request
+
+def FetchProteinSequence(UniProtID):
+    MainID = UniProtID.split('_')[0]
+    url = f"http://www.uniprot.org/uniprot/{MainID}.fasta"
+    try:
+        with urllib.request.urlopen(url) as response:
+            FASTAData = response.read().decode('utf-8')
+        Lines = FASTAData.strip().split('/n')
+        Sequence = ''.join[Lines[1:]]
+        return Sequence
+    except:
+        return None
+    
+def FindingMotifs(Sequence):
+    Positions = []
+    for i in range(len(Sequence)-3):
+        if (Sequence[i] == 'N' and
+            Sequence[i+1] != 'P' and
+            Sequence[i+2] in ['S','T'] and
+            Sequence[i+3] != 'P'):
+            Positions.append(i+1)
+    return Positions
+
+def ReadUniProtIDs(filename):
+    try:
+        with open(filename, 'r') as file:
+            IDs = [Line.strip() for Line in file if Line.strip()]
+        return IDs
+    except: 
+        return []
+    
+def Main():
+    Data = os.path.join('Data', 'rosalind17.txt')
+    UniProtIDs = ReadUniProtIDs(Data)
+    Results = []
+    for UniProtID in UniProtIDs:
+        Sequence = FetchProteinSequence(UniProtID)
+        if Sequence is None:
+            continue
+        motifPositions = FindingMotifs(Sequence)
+        if motifPositions:
+            Results.append((UniProtID, Positions))
+    
+    for UniProtID, Positions in Results:
+        print(UniProtID)
+        print(' '.join(map(str, Positions)))
+
+if __name__ == "__main__":
+    Main()
+

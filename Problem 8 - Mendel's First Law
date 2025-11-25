@@ -1,0 +1,15 @@
+#Mendel's First Law
+#rosalind8
+
+with open('Data/rosalind8.txt', 'r') as file:
+    Data = file.readline().strip()
+    k, m, n = map(int, Data.split())
+
+def ProbabilityCalculate(k, m, n):
+    TotalPairs = (((k+m+n)*(k+m+n-1)))/2
+    Probability = ((k*(k-1)*1/2)+(k*m*1)+(k*n*1)+(m*(m-1)*.75/2)+(m*n*.5)+(n*(n-1)*0/2))/TotalPairs
+    print(Probability)
+    return
+
+if __name__ == '__main__':
+    ProbabilityCalculate(k,m,n)

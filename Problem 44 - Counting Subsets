@@ -1,0 +1,12 @@
+#Counting Subsets
+#roslaind44
+
+with open('Data/rosalind44.txt', 'r') as file:
+    n = (file.readline().strip().split())
+    n = int(n[0])
+
+ss = 2**n
+
+modulo = ss%1000000
+
+print(modulo)

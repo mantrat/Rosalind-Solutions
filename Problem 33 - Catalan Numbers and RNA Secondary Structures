@@ -1,0 +1,42 @@
+#Catalan Numbers and RNA Secondary Structures
+#rosalind33
+
+from Scripts.ReadFASTA import ReadFASTA
+
+Data = ReadFASTA('Data/rosalind33.txt')
+s = [Sequence for Name, Sequence in Data]
+s = s[0]
+n = len(s)
+
+table = [[0] * n for _ in range(n)]
+
+def valid_pair(a, b):
+    return (a == 'A' and b == 'U') or \
+           (a == 'U' and b == 'A') or \
+           (a == 'C' and b == 'G') or \
+           (a == 'G' and b == 'C')
+
+for length in range(2, n+1, 2):
+    for i in range(0, n-length+1):    
+        j = i + length - 1            
+        total = 0 
+
+        for k in range(i+1, j+1):
+            if valid_pair(s[i], s[k]):
+
+                if i+1 <= k-1:
+                    inside = table[i+1][k-1]
+                else:
+                    inside = 1
+
+                if k+1 <= j:
+                    outside = table[k+1][j]
+                else:
+                    outside = 1
+
+                total += inside * outside
+
+        total %= 1_000_000              # apply modulo
+        table[i][j] = total
+
+print(total)

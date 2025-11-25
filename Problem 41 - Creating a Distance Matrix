@@ -1,0 +1,25 @@
+#Creating a Distance Matrix
+#rosalind41
+
+from Scripts.ReadFASTA import ReadFASTA
+import sys
+
+Data = ReadFASTA('Data/rosalind41.txt')
+s = [Sequence for Name, Sequence in Data]
+length = len(s[0])
+n = len(s)
+
+sys.stdout = open('output.txt', 'w')
+
+result = [[0.0] * n for _ in range(n)]
+
+for i in range(n):
+    for j in range(n):
+        if i == j:
+            result[i][j] = 0.0
+        else:
+            distance = sum(1 for a, b in zip(s[i], s[j]) if a != b)
+            result[i][j] = round(distance / length, 5)
+
+for row in result:
+    print(' '.join(f"{x:.5f}" for x in row))

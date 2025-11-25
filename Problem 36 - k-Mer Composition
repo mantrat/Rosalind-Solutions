@@ -1,0 +1,25 @@
+#k-Mer Composition
+#rosalind36
+
+from Scripts.ReadFASTA import ReadFASTA
+
+Data = ReadFASTA('Data/rosalind36.txt')
+s = [Sequence for Name, Sequence in Data]
+print(s)
+
+bases = ['A', 'C', 'G', 'T']
+kmers = []
+
+for i in bases:
+    for j in bases:
+        for k in bases:
+            for l in bases:
+                kmers.append(i + j + k + l)
+
+kmercount = [0]*len(kmers)
+
+for i in range(len(s[0]) - 4 + 1):
+    ckmer = s[0][i:i+4]
+    index = kmers.index(ckmer)
+    kmercount[index] += 1
+print(' '.join(map(str, kmercount)))
